@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.local
+*.pem
+.DS_Store
+.test-data/
+playwright-report/
+coverage/
+docs/api/
+*.log
+url-vault-*.zip
+test-results/*

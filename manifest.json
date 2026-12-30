@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "URL Vault",
+  "version": "2.0.0",
+  "minimum_chrome_version": "116",
+  "description": "Private encrypted bookmarks with hierarchical organization and optional cloud sync.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    },
+    "default_title": "URL Vault"
+  },
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "options_page": "options/options.html",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "contextMenus",
+    "alarms",
+    "notifications",
+    "sidePanel"
+  ],
+  "optional_permissions": [
+    "identity"
+  ],
+  "optional_host_permissions": [
+    "https://www.googleapis.com/*"
+  ],
+  "side_panel": {
+    "default_path": "app/app.html"
+  },
+  "oauth2": {
+    "client_id": "__VITE_GOOGLE_CLIENT_ID__",
+    "scopes": [
+      "https://www.googleapis.com/auth/drive.appdata"
+    ]
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none';"
+  },
+  "incognito": "spanning"
+}

@@ -1,0 +1,41 @@
+/* Scan the source files under src/, as the content setting of Tailwind 3 did. */
+@import 'tailwindcss' source('..');
+
+/*
+  Compatibility styles from the Tailwind CSS v4 upgrade guide
+  (https://tailwindcss.com/docs/upgrade-guide), so the UI looks and behaves as
+  it did with Tailwind CSS v3. src/app/index.css and src/options/index.css keep
+  the same content.
+*/
+
+/* Hover styles apply on every device, not only where the pointer can hover. */
+@custom-variant hover (&:hover);
+
+/* A bare `ring` is 3px wide and blue, as in v3. */
+@theme {
+  --default-ring-width: 3px;
+  --default-ring-color: var(--color-blue-500);
+}
+
+@layer base {
+  /* Borders default to gray-200 instead of currentcolor. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Placeholders are gray-400 instead of the text colour at 50% opacity. */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  /* Buttons show the pointer cursor. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
